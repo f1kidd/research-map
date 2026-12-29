@@ -557,12 +557,24 @@
         hoverG.textContent = "";
         if (net && p.f.n && !svg.classList.contains("rmap-time")) return;  // its name is already under the dot
         var s = p.f.h || short(p.f.t);  // a long title's short handle (papers.yaml, handle:)
-        var t = el("text", { class: "rmap-hover", x: p.x, y: p.y - R * GROW - 5, "text-anchor": "middle" }, hoverG);
-        t.textContent = s.length > 70 ? s.slice(0, 68) + "\u2026" : s;
-        // keep it inside the box: shorten it if it is wider than the box, then slide it in from the edge
-        var w = t.getComputedTextLength ? t.getComputedTextLength() : 0;
-        while (w > W - 8 && s.length > 8) { s = s.slice(0, Math.floor(s.length * (W - 8) / w) - 1); t.textContent = s + "\u2026"; w = t.getComputedTextLength(); }
-        if (w) t.setAttribute("x", Math.min(Math.max(p.x, w / 2 + 4), W - w / 2 - 4));
+        s = s.length > 70 ? s.slice(0, 68) + "\u2026" : s;
+        var ls = [s], ws = s.split(" ");
+        if (s.length > 30) for (var k = 1, best = s.length; k < ws.length; k++) {  // two lines, about equally long
+          var one = ws.slice(0, k).join(" "), two = ws.slice(k).join(" "), long = Math.max(one.length, two.length);
+          if (long < best) { best = long; ls = [one, two]; }
+        }
+        var up = p.y - R * GROW - 5 - 15 * (ls.length - 1);  // over the dot, or under it at the top of the box
+        var t = el("text", { class: "rmap-hover", y: up < 12 ? p.y + R * GROW + 14 : up, "text-anchor": "middle" }, hoverG), w = 0;
+        var spans = ls.map(function (line, j) {
+          var e = el("tspan", { x: p.x, dy: j ? 15 : 0 }, t);
+          e.textContent = line;
+          // keep it inside the box: shorten it if it is wider than the box, then slide it in from the edge
+          var v = e.getComputedTextLength ? e.getComputedTextLength() : 0;
+          while (v > W - 8 && line.length > 8) { line = line.slice(0, Math.floor(line.length * (W - 8) / v) - 1); e.textContent = line + "\u2026"; v = e.getComputedTextLength(); }
+          w = Math.max(w, v);
+          return e;
+        });
+        if (w) spans.forEach(function (e) { e.setAttribute("x", Math.min(Math.max(p.x, w / 2 + 4), W - w / 2 - 4)); });
       };
       var enter = function (i) {
         if (pinned === null && themeOn === null && held === null) focus(i); else hoverLabel(P[i]);

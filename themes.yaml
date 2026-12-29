@@ -1,14 +1,13 @@
-layout: network
+layout: bubbles
 timeline: switch
 where: all
 links: links.yaml
-theme_links: on
 
 themes:
   - name: Water rights and irrigation
     color: '#0b4f6c'
     papers: [ji2018districts, cobourn2022rights, browne2023property, maneta2020hydro]
-  - name: Climate change and adaptation
+  - name: Climate impact and adaptation
     color: '#c2563f'
     papers: [ji2021weather, irrigation2026wp, wurster2020anomalies, guimbeau2024salinity, guimbeau2026ipv, partisan2026wp, dai2026heat]
   - name: Pollution, health and human capital
