@@ -14,6 +14,13 @@
   .intro strong { color: #3d4950; }
   footer { margin-top: 36px; font-size: 13px; color: #8a9499; }
   footer a { color: inherit; }
+  .small { display: none; }
+  .small a { display: inline-block; margin-top: 6px; padding: 8px 16px; border-radius: 4px; background: #0b4f6c; color: #fff; text-decoration: none; }
+  /* in a short frame (a phone, where Google Sites shrinks the block) the map cannot be used: offer the full page */
+  @media (max-height: 420px) {
+    body.framed > :not(h1):not(.small) { display: none !important; }
+    body.framed > .small { display: block; }
+  }
 </style>
 </head>
 <body>
@@ -23,8 +30,10 @@
   if (window.self !== window.top) {
     document.querySelector("h1").textContent = "Research map";
     document.body.style.padding = "4px 4px 12px";
+    document.body.className = "framed";
   }
 </script>
+<div class="small">My papers, by theme, and how they connect.<br><a href="https://f1kidd.github.io/research-map/" target="_blank" rel="noopener">Open the map</a></div>
 {{intro}}
 <script src="research-map.js"></script>
 <footer>Made with <a href="https://github.com/xuyiqing/research-map" target="_blank" rel="noopener">research-map</a>.</footer>
