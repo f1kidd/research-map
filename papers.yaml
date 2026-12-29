@@ -1,0 +1,263 @@
+name: Xinde James Ji
+title: "Xinde James Ji: research map"
+intro: "Each dot is a paper; a hollow dot is a working paper. Point at a dot to see what it connects to, or open the timeline."
+
+papers:
+
+  # --- Water rights and irrigation ---
+  - key: ji2018districts
+    title: "The Economic Benefits of Irrigation Districts under Prior Appropriation Doctrine: An Econometric Analysis of Agricultural Land-Allocation Decisions"
+    handle: Irrigation Districts under Prior Appropriation
+    label: Irrigation districts
+    authors: [Xinde James Ji, Kelly M. Cobourn]
+    year: 2018
+    venue: Canadian Journal of Agricultural Economics
+    url: https://doi.org/10.1111/cjag.12165
+    where: United States
+    abstract: >
+      The economic literature has established that prior appropriation doctrine induces heterogeneity in risk among water users, which leads to an inefficient allocation of resources. In this study, we show that irrigation districts alleviate that risk by deviating from the strict application of prior appropriation doctrine. As a result, farmers inside irrigation districts are able to plant more water-intensive crops than farmers outside irrigation districts, which increases average profitability. We empirically examine this hypothesis by leveraging a georeferenced panel data set at the spatial scale of the individual water right and spanning 2007-14 in Idaho's Eastern Snake River Plain. Our results indicate that on average, irrigation districts allocate larger portions of their land to drought-sensitive, high-value crops such as sugar beets and potatoes. As a result of differences in planting decisions, members of irrigation districts earn on average $16.20 per acre, or 6.0% more per year than those outside of irrigation districts.
+
+  - key: ji2021weather
+    title: Weather Fluctuations, Expectation Formation, and Short-Run Behavioral Responses to Climate Change
+    handle: Weather, Expectations, and Climate Responses
+    label: Weather expectations
+    authors: [Xinde James Ji, Kelly M. Cobourn]
+    year: 2021
+    venue: Environmental and Resource Economics
+    url: https://doi.org/10.1007/s10640-020-00525-x
+    where: United States
+    abstract: >
+      One premise adopted in most previous studies is that weather fluctuations affect economic outcomes contemporaneously. Yet under certain circumstances, the impact of weather fluctuations in the current year can be carried over into the future. Using agricultural production as an example, we empirically investigate how past weather fluctuations affect economic decision-making by shifting agents' subjective expectations over future climate. We find that agricultural producers do not form expectations on future climate using only long-run normals, and instead engage in a combination of heuristics, including the availability heuristic and the reinforcement strategy. Adopting these learning mechanisms causes farmers to significantly over-react to more recent fluctuations in weather and water availability when making ex ante acreage and crop allocation decisions.
+
+  - key: cobourn2022rights
+    title: The Effect of Prior Appropriation Water Rights on Land-Allocation Decisions in Irrigated Agriculture
+    handle: Prior Appropriation Water Rights and Land Use
+    label: Water rights
+    authors: [Kelly M. Cobourn, Xinde James Ji, Siân Mooney, Neil F. Crescenti]
+    year: 2022
+    venue: American Journal of Agricultural Economics
+    url: https://doi.org/10.1111/ajae.12254
+    where: United States
+    abstract: >
+      The doctrine of prior appropriation, which administers water rights based on seniority, may introduce heterogeneity in the risk of a water shortage among otherwise similar agricultural irrigators. We develop a theoretical model that describes how farmers with differing seniority in water rights adjust land-allocation decisions in response to an anticipated change in water deliveries. Using a fine-scale dataset of spatially referenced surface water rights for Idaho's Eastern Snake River Plain, we find evidence that irrigators with differing water rights make systematically different land-allocation decisions, and that farmers with the most junior (least secure) water rights are most responsive to an expected water shortage. These irrigators adapt to anticipated dry conditions by increasing land fallowed and planting a less profitable, drought-resilient mix of crops. Relatively dry growing season conditions exacerbate the potential for prior appropriation to introduce inefficiencies by driving a divergence in resource-use decisions between otherwise similar irrigators with differing water rights.
+
+  - key: browne2023property
+    title: "The Economic Value of Clarifying Property Rights: Evidence from Water in Idaho's Snake River Basin"
+    handle: The Value of Clarifying Water Rights
+    label: Clarifying water rights
+    authors: [Oliver R. Browne, Xinde James Ji]
+    year: 2023
+    venue: Journal of Environmental Economics and Management
+    url: https://doi.org/10.1016/j.jeem.2023.102799
+    where: United States
+    abstract: >
+      This paper exploits a novel reform in Idaho to measure the economic value created by clarifying property rights for water. Between 1987-2014, the Snake River Basin adjudication determined who had legal rights to use water, covering 139,000 water rights and 90% of Idaho's water use. Using differences in the timing of adjudication between different sub-basins, we find that adjudication caused a 140% increase in the frequency of water right trades and transfers; that these trades and transfers moved water to parcels of land more suitable for irrigated agriculture; that water-use intensity remains unchanged after adjudication; and that adjudication prompts irrigators, especially those owning surface water rights, to shift from lower-value to higher-value land uses. These changes create benefits with a present value of at least $402.7 million, outweighing the one-time fixed cost of $94 million Idaho spent on adjudication.
+
+  - key: maneta2020hydro
+    title: A Satellite-Driven Hydro-Economic Model to Support Agricultural Water Resources Management
+    handle: A Satellite-Driven Hydro-Economic Model
+    label: Hydro-economic model
+    authors: [Marco P. Maneta, Kelly M. Cobourn, J. S. Kimball, M. He, N. L. Silverman, B. C. Chaffin, S. Ewing, Xinde James Ji, B. Maxwell]
+    year: 2020
+    venue: Environmental Modelling & Software
+    url: https://doi.org/10.1016/j.envsoft.2020.104836
+    where: United States
+    abstract: >
+      The management of water resources among competing uses presents a complex technical and policy challenge. Integrated hydro-economic models capable of simulating the hydrologic system in irrigated and non-irrigated regions including the response of farmers to hydrologic constraints and economic and policy incentives, provide a framework to understand biophysical and socioeconomic implications of changing water availability. We present a transformative hydro-economic model of agricultural production driven by multi-sensor satellite observations, outputs from regional climate models, and socioeconomic data. Our approach overcomes the limitations of current decision support systems for agricultural water management and provides policymakers and natural resource managers with satellite data-driven, state-wide, operational models capable of anticipating how farmers allocate water, land, and other resources when confronted with new climate patterns, policy rules, or market signals. The model can also quantify how farming decisions affect agricultural water supplies. We demonstrate the model through an application in the state of Montana.
+
+  - key: wurster2020anomalies
+    title: Characterizing the Impact of Climatic and Price Anomalies on Agrosystems in the Northwest United States
+    handle: Climate and Price Anomalies in the Northwest
+    label: Climate and prices
+    authors: [Patrick Wurster, Marco P. Maneta, Santiago Beguería, Kelly M. Cobourn, Bruce Maxwell, Nick Silverman, Stephanie Ewing, Kelsey Jencso, Payton Gardner, John S. Kimball, Zachary Holden, Xinde James Ji, Sergio M. Vicente-Serrano]
+    year: 2020
+    venue: Agricultural and Forest Meteorology
+    url: https://doi.org/10.1016/j.agrformet.2019.107778
+    where: United States
+    abstract: >
+      We present an analysis of the sensitivity of three key crops (alfalfa, barley and winter wheat) produced in the northwestern United States to climatic and agricultural market anomalies using widely used standardized indices. Rather than investigating sensitivity of crop yields (production per unit area), we focus on agricultural production (yield * harvested area) anomalies, which captures both variations in yield and the effect of decision-making factors such as allocation of cropping area. Results show that alfalfa production was most sensitive climatic anomalies while barley and wheat production was more responsive to crop prices. We found that irrigation decoupled alfalfa production from climatic variability, but the effect of irrigation on decoupling barley production was less clear. Winter wheat production was most sensitive to price anomalies, and alfalfa was least sensitive.
+
+  - key: irrigation2026wp
+    title: "The Effect of Climate Change on Irrigated Agriculture: Water-Temperature Interaction and Adaptation in the Western U.S."
+    handle: Water, Temperature, and Irrigated Agriculture
+    label: Water and heat
+    authors: [Xinde James Ji, Kelly M. Cobourn, Weizhe Weng]
+    year: 2026
+    status: working
+    venue: Working paper
+    where: United States
+    summary: Working paper.
+
+  # --- Environment, health and human capital ---
+  - key: guimbeau2024salinity
+    title: Ocean Salinity, Early-Life Health, and Adaptation
+    label: Ocean salinity
+    authors: [Amanda Guimbeau, Xinde James Ji, Zi Long, Nidhiya Menon]
+    year: 2024
+    posted: 2023
+    venue: Journal of Environmental Economics and Management
+    url: https://doi.org/10.1016/j.jeem.2024.102954
+    where: Bangladesh
+    abstract: >
+      We study the effects of in utero exposure to climate change induced high ocean salinity levels on children's anthropometric outcomes. Leveraging six geo-referenced waves of the Bangladesh Demographic and Health Surveys merged with gridded data on ocean salinity, ocean chemistry and weather indicators (temperature, rainfall and humidity) from 1993 to 2018, we find that a one standard deviation increase in in utero salinity exposure leads to a 0.11 standard deviation decline in height-for-age. Effects on weight-for-height and weight-for-age for a similar magnitude increase in salinity are 0.13 and 0.15 standard deviations, respectively. Analyses of parental investments and health-seeking behaviors demonstrate that compensating actions along these dimensions to attenuate the detrimental effects of salinity are few and restricted to poorer households. Using satellite-sourced datasets on agriculture and land-use, we find that increasing salinity constrains farmers' land use choices, restricting cultivation in the more profitable seasons which leads to lower agricultural potential. In particular, the effects of salinity on child health originate in areas with lower agricultural intensity caused by the progressive salinization of productive lands. These results highlight the climate change related costs of environmental insults on early-life health outcomes in vulnerable populations.
+
+  - key: mangroves2026wp
+    title: "Nature Heals: Mangroves, Mental Health, and Cognitive Functions"
+    handle: Mangroves, Mental Health, and Cognition
+    label: Mangroves
+    authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon, Firman Witoelar]
+    year: 2026
+    status: working
+    venue: IZA Discussion Paper 18818
+    url: https://docs.iza.org/dp18818.pdf
+    where: Indonesia
+    abstract: >
+      Mangroves provide vital ecosystem services, including fisheries support, carbon sequestration, and natural protection against coastal erosion and flooding, but their health consequences are less well understood. We study their impacts on mental health and cognitive functioning in Indonesia, which has the most extensive and biodiverse mangroves in the world.
+
+  - key: yao2023cet
+    title: "Short-Term Exposure to Air Pollution and Cognitive Performance: New Evidence from China's College English Test"
+    handle: Air Pollution and the College English Test
+    label: Pollution and exams
+    authors: [Zhenyu Yao, Wei Zhang, Xinde James Ji, Weizhe Weng]
+    year: 2023
+    venue: Environmental and Resource Economics
+    url: https://doi.org/10.1007/s10640-023-00765-7
+    where: China
+    abstract: >
+      This paper investigates the impact of air pollution on students' cognitive performance in a high-stakes exam: China's College English Test (CET). We match exams taken from 2013 to 2017 at 22 universities across China with hourly air pollution measures from the nearest monitoring stations. Identification leverages a student fixed effects model, which alleviates the concern of omitted variables, such as students' ability. Our estimates indicate a statistically significant negative impact of fine particulate matters (PM2.5) exposure during exam windows on cognitive performance. By focusing on a single language exam, instead of comparing performance across different test subjects, we are able to paint a more accurate picture of the cognitive impact of air pollution. We highlight the importance of short-term air pollution exposure for high-stakes cognitive performance. Our results suggest that temporary defensive measures could be important in mitigating the negative consequences of air pollution.
+
+  - key: he2021labor
+    title: "The Labor Productivity Consequences of Exposure to Particulate Matters: Evidence from a Chinese National Panel Survey"
+    handle: Particulate Matter and Labor Productivity
+    label: Pollution and work
+    authors: [Qi He, Xinde James Ji]
+    year: 2021
+    venue: International Journal of Environmental Research and Public Health
+    url: https://doi.org/10.3390/ijerph182312859
+    where: China
+    abstract: >
+      A growing body of literature has documented the negative impacts of air pollution on labor productivity, especially the effects of fine particulate matter. In this paper, we build on this literature by dissecting two channels of how particulate matter affects labor productivity: decreasing labor supply through damaging the physical functioning of the human body, and decreasing the marginal productivity of labor through damaging the cognitive functioning of the human brain. Using the household panel survey from the China Health and Nutrition Survey (CHNS) spanning 2000 to 2015 and combining that information with remotely sensed data on exposure to particulate matter (PM2.5), namely, the most harmful air pollution, we find a significantly negative effect of PM2.5 (instrumented by thermal inversion) on labor productivity. We also find that workers who are male, without a college degree, and are employed in outdoor occupations are mainly affected by PM2.5 through decreasing working hours, whereas college-educated workers employed in indoor occupations are mainly affected by PM2.5 through decreasing unit wages.
+
+  # --- Gender and household decisions ---
+  - key: guimbeau2023mining
+    title: "Mining and Women's Agency: Evidence on Acceptance of Domestic Violence and Shared Decision-Making in India"
+    handle: Mining and Women's Agency
+    label: Mining and women
+    authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon, Yana van der Meulen Rodgers]
+    year: 2023
+    posted: 2020
+    venue: World Development
+    url: https://doi.org/10.1016/j.worlddev.2022.106135
+    where: India
+    abstract: >
+      We study the impact of proximity to mineral deposits and active mines on women's agency in India. Identification leverages the plausibly exogenous spatial variation in the occurrence of mineral deposits and mineral types across districts. Results indicate that women's outcomes improve near mines: there is reduced acceptance of physical violence and women report fewer barriers to accessing healthcare. Concomitantly, men's likelihood of making decisions jointly with spouses increases, and men are less likely to justify domestic violence. These benefits are larger near mines that employ relatively high shares of women. The key mechanism is the sharing of mining royalties with local groups to support investments in vulnerable populations, which contributes to better economic conditions for women. Findings imply that mineral mining can bring measurable benefits to women's agency, especially when returns are invested in improving the welfare of local populations.
+
+  - key: guimbeau2026ipv
+    title: Climate Shocks, Attitudes towards Intimate Partner Violence, and the Protective Role of Climate-Resilience Projects
+    handle: Climate Shocks and Partner Violence
+    label: Climate and violence
+    authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon]
+    year: 2026
+    posted: 2024
+    venue: Journal of Economic Behavior & Organization
+    url: https://doi.org/10.1016/j.jebo.2026.107713
+    where: Bangladesh
+    abstract: >
+      This study investigates the impact of climate change on intimate partner violence attitudes in Bangladesh and shows that policy can mitigate much, if not all, of the harmful consequences of climate shocks on women. Utilizing a novel dataset linking geo-referenced meteorological data with information on women's attitudes, we find that dry shocks increase tolerance for intimate partner violence among women in poor and agriculture-dependent communities, with suggestive evidence that this happens due to the erosion of women's outside options. Distributed-lag estimates show that these effects persist beyond the immediate period of exposure, consistent with a gradual weakening of women's fallback positions rather than a purely short-run stress-induced or backlash response. Climate resilience projects funded by the Bangladesh Climate Change Trust (BCCT), a domestic climate fund, mitigate the negative impacts of dry shocks, highlighting the significant role of such initiatives in generating positive ameliorative spillover effects. Remotely sensed data on land use and crop-yield indicators reveal that these projects protect agriculture during dry shocks, especially in the rainfed Aman season, thus providing a credible test of the importance of the agricultural transmission channel and the pathway through which such projects buffer climate shocks. Our findings underline the crucial role of targeted policies in fostering climate adaptation.
+
+  - key: broadband2026wp
+    title: 3G Coverage and Fertility Timing in Nigeria
+    label: 3G and fertility
+    authors: [Yujuan Gao, Conner Mullally, Xinde James Ji, Jared Gars]
+    year: 2026
+    status: working
+    venue: Working paper
+    url: https://yujuangao.github.io/assets/pdf/BroadbandandFertility.pdf
+    where: Nigeria
+    abstract: >
+      This paper examines the impact of mobile internet expansion on fertility timing in Nigeria, where early marriage and childbearing remain prevalent. We exploit the staggered rollout of 3G networks across the country and match retrospective birth histories from 41,623 women in the 2018 Demographic and Health Survey with annual measures of local 3G coverage. Using a two-way fixed-effects difference-in-differences approach that exploits variation in the intensity of 3G coverage, we find that a one-standard-deviation increase in coverage reduces the annual probability of giving birth among women aged 12 to 20 by 1.4 to 1.9 percentage points, equivalent to a decline of 12 to 17 percent relative to the birth rate in areas without coverage. The effects are particularly pronounced among women who had already begun childbearing before the rollout, for whom the estimated reduction reaches 14.4 percentage points, and among women in northern Nigeria. Alternative staggered difference-in-differences estimators also indicate statistically significant reductions in adolescent childbearing. We further examine potential mechanisms and find no statistically significant increase in contraceptive use among adolescents and none in schooling attainment at any of the four stages. Overall, our findings suggest that mobile internet expansion affects fertility differently across stages of the reproductive life cycle, potentially altering the timing of childbearing without necessarily reducing completed fertility.
+
+  # --- Homes, hazards and neighborhoods ---
+  - key: fish2025wp
+    title: "A Tale of Water and Fish: Untangling the Capitalization Value of Bundled Ecosystem Services in Freshwater Lakes"
+    handle: A Tale of Water and Fish
+    label: Fish and home prices
+    authors: [Weizhe Weng, Xinde James Ji, Kevin J. Boyle, Lars G. Rudstam, Kelly M. Cobourn]
+    year: 2025
+    status: working
+    venue: SSRN working paper
+    url: https://doi.org/10.2139/ssrn.5282402
+    where: United States
+    abstract: >
+      Hedonic housing market valuation of freshwater ecosystems often focuses on aesthetic water quality, overlooking the capitalized value of recreational fisheries. This can be problematic in cases where nutrients simultaneously degrade water quality by supporting increased phytoplankton growth and stimulating the productivity of prized game fisheries. We demonstrate that omitting fish populations from standard hedonic models generates omitted variable bias in mesotrophic lake systems, biasing estimates of the economic value of water clarity. Leveraging 30 years of ecological observations and housing market transaction records from Oneida Lake, New York, we use a hybrid spatial difference-in-differences and repeated-sales design to disentangle the capitalized values of water clarity and recreational fish abundance.
+
+  - key: partisan2026wp
+    title: "Partisan Sorting into Natural-Hazard Risk: Evidence from Florida Voters"
+    handle: Partisan Sorting into Natural-Hazard Risk
+    label: Partisan hazard risk
+    authors: [Haoluan Wang, Phillip Khaskin, Xinde James Ji, Weizhe Weng, Leanna Navo]
+    year: 2026
+    status: working
+    venue: Working paper
+    where: United States
+    summary: Working paper.
+
+  - key: holc2026wp
+    title: "The Legacy of HOLC Maps: A Nationwide Study on Lead Concentration in Drinking Water"
+    handle: HOLC Maps and Lead in Drinking Water
+    label: Redlining and lead
+    authors: [Xinde James Ji, Haoluan Wang, Weizhe Weng, Yetian Cai, Gavin Sidhu]
+    year: 2026
+    status: working
+    venue: Working paper
+    where: United States
+    summary: Working paper.
+
+  # --- Energy, technology and emissions ---
+  - key: ji2026rps
+    title: "Cleaner Bills, Cleaner Air: The Environmental Co-Benefits of Stringent Renewable Portfolio Standards Policy Design"
+    handle: Co-Benefits of Renewable Portfolio Standards
+    label: Renewable standards
+    authors: [Xinde James Ji, Qingran Li, Stephen J. Lee, Max Luke, Filippo Mavrothalassitis]
+    year: 2026
+    venue: Energy Economics
+    url: https://doi.org/10.1016/j.eneco.2026.109242
+    where: United States
+    abstract: >
+      Renewable Portfolio Standards (RPS) vary widely in policy design, leading to heterogeneous levels of enforcement stringency across states. This study offers new insights into how these design variations impact environmental outcomes. We compile a new database of all RPS policies passed between 1990 and 2018, documenting their design discrepancies in credit multipliers, exemptions, permitted technologies, and voluntary targets. Using difference-in-differences design, we estimate the causal effect of RPSs and their design stringency on economic and environmental outcomes. Our results suggest that while stringent RPS policies generate sizeable environmental co-benefits, discrepancies within RPS policy design attenuate those co-benefits: 5-9 years post-enactment, the average state under clean RPSs sees SO2 emission decrease by 57.6% and NOx emission decrease by 33.7%; the average state under discrepant RPSs sees a 25.1% decrease in SO2 emissions and no NOx emission reductions. Using EPA's CO-Benefits Risk Assessment model, our analysis indicates that RPS policy discrepancies caused forgone health co-benefits of between $12-22 billion from SO2 and NOx emissions annually.
+
+  - key: dai2026automation
+    title: "Unintended Carbon Cost of Automation Technology in Transforming Economies: The Role of Capital Dependence and Structure Change"
+    handle: The Carbon Cost of Automation
+    label: Automation and carbon
+    authors: [Shangze Dai, Xinde James Ji]
+    year: 2026
+    venue: Ecological Economics
+    url: https://doi.org/10.1016/j.ecolecon.2026.108951
+    where: China
+    abstract: >
+      Automation technologies enhance production efficiency, offering potential for sustainable development. Yet, by deepening economic dependence on inherently emission-intensive capital investment, automation may inadvertently increase carbon emissions in economies with transforming industrial and production structure. We investigate this hypothesis first through a conceptual framework incorporating heterogeneous production and industrial components. We then test this using panel data from China's second-level administrative (prefecture) units from 2007 to 2021, estimating both short-run and medium-run effects using fixed-effects and long-difference estimators. Results suggest that automation technology, measured by per capita patents, is associated with increased carbon intensity. This positive effect persists over the short- to medium-term, indicating limited mitigation through structural adaptation. Overall, the findings provide new evidence that automation may generate unintended environmental costs, calling for policy coordination between industrial upgrading and decarbonization strategies.
+
+  - key: dai2026import
+    title: "Technology Import and Biased Technological Progress in Transforming Economies: Evidence from China"
+    handle: Technology Import and Biased Progress
+    label: Technology imports
+    authors: [Shangze Dai, Xinde James Ji, Haichao Yu]
+    year: 2026
+    venue: Review of Development Economics
+    url: https://doi.org/10.1111/rode.70051
+    where: China
+    abstract: >
+      Transforming economies increasingly face demographic headwinds and slowing capital accumulation and turn to technology imports from developed countries as an important strategy for bolstering growth. However, the effectiveness of this strategy depends on the direction of the technological bias it induces; labor-saving progress can offset a shrinking workforce, while capital-saving progress can alleviate investment slowdowns. Using a panel dataset of 282 Chinese cities from 2010 to 2019, we employ panel fixed-effects, threshold, and spatial econometric models. We find three key results. First, technology import significantly promotes labor-saving technological progress, suggesting that rising local labor costs dominate technological innovation. Second, this labor-saving effect is heterogeneous, growing stronger in regions with a higher development stage, more advanced factor endowments, and higher knowledge production efficiency. Third, technology import creates negative spatial spillovers, inducing a capital-saving bias in neighboring regions.
+
+  - key: dai2026heat
+    title: "Mitigating the Heat: The Role of AI Technology in Shielding Corporate Environmental Performance from Extreme Temperatures"
+    handle: AI, Extreme Heat, and Corporate Environmental Performance
+    label: AI and extreme heat
+    authors: [Shangze Dai, Xinde James Ji, Kai Huang]
+    year: 2026
+    venue: Business Strategy and the Environment
+    url: https://doi.org/10.1002/bse.71573
+    where: China
+    abstract: >
+      Extreme heat has become a recurring operational challenge that disrupts production, raises energy and maintenance needs, and makes it harder for firms to sustain environmental performance. However, it remains less clear whether AI-related capability is associated with firms' ability to maintain environmental performance under recurring extreme-heat exposure. Empirically, using data from Chinese listed companies between 2011 and 2022, we employ a staggered difference-in-differences model to infer causal relationships. Our findings reveal that extreme heat significantly reduces corporate environmental performance. In the baseline intensity specification, one additional extreme-heat day is associated with a 0.178-point decline in firms' environmental performance score. However, in firms that have adopted AI technology, the negative effects are mitigated, with notable heterogeneity across industries.
