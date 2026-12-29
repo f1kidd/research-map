@@ -1,22 +1,22 @@
-layout: bubbles
+layout: network
 timeline: switch
 where: all
 links: links.yaml
+theme_links: on
 
 themes:
   - name: Water rights and irrigation
     color: '#0b4f6c'
-    papers: [ji2018districts, ji2021weather, cobourn2022rights, browne2023property, maneta2020hydro,
-             wurster2020anomalies, irrigation2026wp]
-  - name: Homes, hazards and neighborhoods
-    color: '#5f8a3a'
-    papers: [fish2025wp, partisan2026wp, holc2026wp]
-  - name: Gender and household decisions
-    color: '#7b5e8f'
-    papers: [guimbeau2023mining, guimbeau2026ipv, broadband2026wp]
-  - name: Health and human capital
+    papers: [ji2018districts, cobourn2022rights, browne2023property, maneta2020hydro]
+  - name: Climate change and adaptation
     color: '#c2563f'
-    papers: [guimbeau2024salinity, mangroves2026wp, yao2023cet, he2021labor]
-  - name: Energy, technology and emissions
+    papers: [ji2021weather, irrigation2026wp, wurster2020anomalies, guimbeau2024salinity, guimbeau2026ipv, partisan2026wp, dai2026heat]
+  - name: Pollution, health and human capital
+    color: '#7b5e8f'
+    papers: [yao2023cet, he2021labor, holc2026wp, ji2026rps]
+  - name: Ecosystems and natural resources
+    color: '#5f8a3a'
+    papers: [mangroves2026wp, fish2025wp, guimbeau2023mining]
+  - name: Technology and development
     color: '#b07d1a'
-    papers: [ji2026rps, dai2026automation, dai2026import, dai2026heat]
+    papers: [dai2026automation, dai2026import, broadband2026wp]

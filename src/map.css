@@ -58,6 +58,10 @@
 /* layout: network: each theme a solid hub with its name inside; each paper on a line from its hub, a few
    words under its dot; a dotted line to another theme shows after a click on the paper or on a hub */
 .rmap-net .rmap-halo { fill-opacity: 1; }
+.rmap-net .rmap-band { stroke: #b4c0c6; stroke-opacity: .8; transition: opacity .3s; }
+.rmap-svg.rmap-net.rmap-dim .rmap-bands { opacity: 1; }
+.rmap-svg.rmap-net.rmap-dim .rmap-band { opacity: .22; }
+.rmap-svg.rmap-net.rmap-dim .rmap-band.rmap-on { opacity: 1; stroke: #7f9099; }
 .rmap-net .rmap-halo:hover { fill-opacity: .86; }
 .rmap-net .rmap-halo.rmap-held { fill-opacity: .8; }
 .rmap-label.rmap-in { stroke: none; pointer-events: none; }

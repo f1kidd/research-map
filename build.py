@@ -700,6 +700,156 @@ def cell_venue(p):
     return plain(p.get("short_venue")) or ("R&R" if p["revise"] else "working paper" if p["working"] else p["ylabel"])
 
 
+def wrapped(s, per=32):
+    """A name on as few lines as hold it at per characters (two when it is over 24), about equally long."""
+    words, best = s.split(), None
+    k = max(2 if len(s) > 24 else 1, -(-len(s) // per))
+    def cut(ws, k):
+        if k == 1:
+            return [[" ".join(ws)]]
+        return [[" ".join(ws[:i])] + rest for i in range(1, len(ws) - k + 2) for rest in cut(ws[i:], k - 1)]
+    return min(cut(words, min(k, len(words))), key=lambda ls: max(len(x) for x in ls))
+
+
+def ring(papers, themes, E, dot=8, tall=False):
+    """layout: network with theme_links: on. The hubs stand on an oval in the order of themes.yaml (the
+    second at the top), their papers stand in a column on the outside, each name on the far side of its dot,
+    and the lines between linked themes cross the middle. tall: the hubs down the page, the names under the
+    dots, and a line past a hub runs along the side. Returns what network() returns, the lines between
+    themes, the names as lines of words, and the side of its dot each name is on (-1, 1, or 0 for under)."""
+    nt, n = len(themes), len(papers)
+    size = 12.5 if not tall else 11.5
+    lh = size * 1.15
+    names = []
+    for th in themes:
+        lines, line = [], ""
+        for word in th["name"].split():
+            if line and len(line) + 1 + len(word) > 11:
+                lines.append(line)
+                line = word
+            else:
+                line = (line + " " + word).strip()
+        names.append(lines + [line])
+    hub = max(34.0, max(math.hypot(max(len(s) for s in ls) * size * 0.56 / 2, len(ls) * lh / 2) for ls in names) + 6)
+    ts, tl = 12.0, 14.0             # size of the words under a dot, and their line height
+    words = [wrapped(tag(p), 32 if not tall else 24) for p in papers]
+    half = [max(dot, max(len(s) for s in w) * ts * 0.5 / 2) + 5 for w in words]
+    up, down = dot + 3, [dot + 6 + tl * len(w) for w in words]
+    own = [[i for i in range(n) if papers[i]["theme"] == t] for t in range(nt)]
+    count = Counter()
+    for l in E:
+        a, b = papers[l[0]]["theme"], papers[l[1]]["theme"]
+        if a != b:
+            count[(min(a, b), max(a, b))] += 1
+    if not tall:
+        W, RX, RY = 1140.0, 290.0, 205.0
+        ang = [math.radians(-90 + 360 * (t - 1) / nt) for t in range(nt)]
+        C = [[W / 2 + RX * math.cos(a), RY * math.sin(a)] for a in ang]
+    else:
+        W = 430.0
+        C, y = [], 0.0
+        for t in range(nt):
+            tallest = max(hub, 31 * ((len(own[t]) + 1) // 2)) + 26  # half the height of a hub with its papers
+            y += tallest if t else 0
+            C.append([W / 2, y])
+            y += tallest
+    # the lines between the hubs, as quadratic curves from edge to edge
+    curves = []
+    for (a, b), c in sorted(count.items()):
+        (ax, ay), (bx, by) = C[a], C[b]
+        d = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / d, (by - ay) / d
+        if tall:
+            far = b - a - 1
+            if far == 0:
+                p0, p1, q = [ax, ay + hub], [bx, by - hub], [ax + 14, (ay + by) / 2]
+            else:  # round the hubs in between, along the left or the right side
+                side = -1 if (a + b) % 2 else 1
+                p0, p1 = [ax + side * hub * 0.9, ay + hub * 0.44], [bx + side * hub * 0.9, by - hub * 0.44]
+                q = [ax + side * 380, (ay + by) / 2]
+        else:
+            p0, p1 = [ax + ux * hub, ay + uy * hub], [bx - ux * hub, by - uy * hub]
+            m = [(ax + bx) / 2, (ay + by) / 2]
+            toward = 0.06 if (b - a) in (1, nt - 1) else 0.0   # neighbours: bent a little toward the middle
+            q = [m[0] + (W / 2 - m[0]) * toward * 2, m[1] + (0 - m[1]) * toward * 2]
+        curves.append((a, b, c, p0, q, p1))
+    pts = [[(1 - s) ** 2 * p0[k] + 2 * s * (1 - s) * q[k] + s * s * p1[k] for k in (0, 1)]
+           for _, _, _, p0, q, p1 in curves for s in [j / 24 for j in range(25)]]
+    home, sides = [None] * n, [0] * n
+    for t in range(nt):
+        m = len(own[t])
+        if tall:
+            for j, i in enumerate(own[t]):  # left and right in turn, above the hub and below it
+                side, row = (-1 if j % 2 == 0 else 1), j // 2 - (m - 1) // 2 / 2
+                home[i] = [W / 2 + side * 125, C[t][1] + row * 58]
+            continue
+        across = math.cos(ang[t])
+        if abs(across) < 0.3:  # a hub at the top or the bottom: half on the left, half on the right, leaning out
+            cols, lean = [(-1, own[t][:(m + 1) // 2]), (1, own[t][(m + 1) // 2:])], 52 * math.sin(ang[t])
+        else:
+            cols, lean = [(-1 if across < 0 else 1, own[t])], 0
+        for side, col in cols:
+            for j, i in enumerate(col):
+                dy = (j - (len(col) - 1) / 2) * 44 + lean
+                bow = math.sqrt(max(0.12, 1 - (dy / (hub + 95)) ** 2))
+                home[i], sides[i] = [C[t][0] + side * (hub + 62) * bow, C[t][1] + dy], side
+    P = [[home[i][0] + (i % 3 - 1) * 3, home[i][1] + (i % 5 - 2) * 3] for i in range(n)] if tall else home
+    clear = True
+    for step in range(2200 if tall else 0):
+        pull = 0.03 if step < 1500 else 0.0
+        clear = True
+        for i in range(n):
+            P[i][0] += (home[i][0] - P[i][0]) * pull
+            P[i][1] += (home[i][1] - P[i][1]) * pull
+        for i in range(n):  # keep the boxes (dot and words) apart
+            for j in range(i + 1, n):
+                ox = half[i] + half[j] + 4 - abs(P[i][0] - P[j][0])
+                t_, b_ = (i, j) if P[i][1] <= P[j][1] else (j, i)
+                oy = down[t_] + up + 4 - (P[b_][1] - P[t_][1])
+                if ox <= 0 or oy <= 0:
+                    continue
+                clear = clear and min(ox, oy) < 0.5
+                if oy < ox:
+                    P[t_][1] -= oy / 2
+                    P[b_][1] += oy / 2
+                else:
+                    s = (1 if P[i][0] < P[j][0] else -1) * ox / 2
+                    P[i][0] -= s
+                    P[j][0] += s
+        for i in range(n):  # outside every hub, and off the lines between hubs
+            for hx, hy, least, f in [(c[0], c[1], hub + 10, 0.6) for c in C] + [(x, y, 7, 0.4) for x, y in pts]:
+                px = min(max(hx, P[i][0] - half[i]), P[i][0] + half[i])
+                py = min(max(hy, P[i][1] - up), P[i][1] + down[i])
+                dx, dy = px - hx, py - hy
+                d = math.hypot(dx, dy)
+                if d >= least:
+                    continue
+                clear = clear and least - d < 1.5
+                if d < 0.01:
+                    dx, dy = (P[i][0] - hx) or 1.0, (P[i][1] - hy) or 1.0
+                ln = math.hypot(dx, dy) or 1.0
+                P[i][0] += dx / ln * (least - d) * f
+                P[i][1] += dy / ln * (least - d) * f
+            P[i][0] = min(max(P[i][0], half[i] + 2), W - half[i] - 2)
+        if step >= 1700 and clear:
+            break
+    if not clear:
+        print("note: some names on the phone map sit close to a line or to each other")
+    if not tall:  # a name beside its dot is centred on it
+        down = [tl * len(w) / 2 + 2 for w in words]
+        up = max(down)
+    top = min(min(c[1] - hub for c in C), min(q[1] - up for q in P)) - 8
+    bottom = max(max(c[1] + hub for c in C), max(P[i][1] + down[i] for i in range(n))) + 8
+    labels = [dict(x=round(C[t][0], 1), y=round(C[t][1] - top - (len(names[t]) - 1) * lh / 2 + size * 0.35, 1), size=size,
+                   lines=names[t], w=round(max(len(s) for s in names[t]) * size * 0.56), anchor="middle", inside=1)
+              for t in range(nt)]
+    halos = [dict(x=round(C[t][0], 1), y=round(C[t][1] - top, 1), r=round(hub, 1)) for t in range(nt)]
+    extent = [(P[i][0] - (2 * half[i] + dot + 3 if sides[i] < 0 else dot if sides[i] else half[i]),
+               P[i][0] + (2 * half[i] + dot + 3 if sides[i] > 0 else dot if sides[i] else half[i])) for i in range(n)]
+    lines = [dict(a=a, b=b, n=c, p=[[p0[0], p0[1] - top], [q[0], q[1] - top], [p1[0], p1[1] - top]]) for a, b, c, p0, q, p1 in curves]
+    return [[round(x, 1), round(y - top, 1)] for x, y in P], labels, halos, extent, int(round(bottom - top)), lines, words, sides
+
+
 def network(papers, themes, dot=8, tall=False):
     """layout: network. Each theme a hub with its name inside, each paper on a line from its hub with a few
     words under its dot (tag()). A paper also listed under also: of another theme sits between the two
@@ -935,8 +1085,13 @@ def build(papers_path, themes_path, out_dir, extra=None):
     E = links(papers, tdoc, Path(papers_path).resolve().parent)
     where = places(papers, tdoc, Path(themes_path).name)
     overlap, net, part = layout == "overlap", layout == "network", layout == "partition"
+    joined = net and bool(tdoc.get("theme_links"))
+    lines, wraps, sides = {}, {}, {}
 
     def draw(tall=False, beside=False):  # the map: positions, theme names, circles, height, other extents
+        if joined:
+            pos, labels, halos, more, H, lines[tall], wraps[tall], sides[tall] = ring(papers, themes, E, tall=tall)
+            return pos, labels, halos, H, more
         if net:
             pos, labels, halos, more, H = network(papers, themes, tall=tall)
             return pos, labels, halos, H, more
@@ -948,16 +1103,26 @@ def build(papers_path, themes_path, out_dir, extra=None):
     pos, labels, halos, H, more = draw()
     ys = [e[1] for e in entries(papers)]
     need = 46 + 7 * max(len(t["name"]) for t in themes) + 40 + 46 * (max(ys) - min(ys) + 1)
+    x0 = halos[0]["x"]
     W, pos = fit_width(pos, labels, halos, 600, 1600, need, more)
+    shift = halos[0]["x"] - x0
     H = max(H, 70 * len(themes) + 60)
     tpos, ghost, axis, Ht = timeline(papers, themes, W, H)
     H = max(H, Ht)
-    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
+    wide = dict(W=W, H=H, Ht=H, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis, shift=shift)
     # narrow screens: the same map turned on its side
     pos, labels, halos, H, more = draw(tall=True)
+    x0 = halos[0]["x"]
     W, pos = fit_width(pos, labels, halos, 320, 2000 if overlap else 720, more=more)
     tpos, ghost, axis, Ht = timeline_tall(papers, themes, W)
-    tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis)
+    tall = dict(W=W, H=H, Ht=Ht, map=pos, time=tpos, ghost=ghost, labels=labels, halos=halos, axis=axis, shift=halos[0]["x"] - x0)
+    if joined:  # the lines between themes, moved with the hubs by fit_width
+        for t, L in ((False, wide), (True, tall)):
+            dx = L["shift"]
+            L["lines"] = [dict(a=l["a"], b=l["b"], n=l["n"], p=[[round(x + dx, 1), round(y, 1)] for x, y in l["p"]]) for l in lines[t]]
+            L["names"], L["sides"] = wraps[t], sides[t]
+    for L in (wide, tall):
+        L.pop("shift", None)
     layouts = dict(wide=wide, tall=tall)
     # timeline: beside puts the map and a compact timeline side by side on a wide screen
     if part:  # the browser lays out the cells; from here it needs only the timeline

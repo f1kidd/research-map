@@ -202,7 +202,9 @@
       }
 
       var spokeG = el("g", { class: "rmap-spokes" }, svg);
-      var haloG = el("g", { class: "rmap-halos" }, svg), bandG = el("g", { class: "rmap-bands" }, svg);
+      var bandG = L.lines && el("g", { class: "rmap-bands" }, svg);  // theme_links: on: the lines run behind the hubs
+      var haloG = el("g", { class: "rmap-halos" }, svg);
+      bandG = bandG || el("g", { class: "rmap-bands" }, svg);
       var linkG = el("g", {}, svg), labelG = el("g", {}, svg), ghostG = el("g", { class: "rmap-ghost" }, svg);
       var nodeG = el("g", {}, svg), hoverG = el("g", {}, svg);
 
@@ -254,7 +256,11 @@
       });
       // the halos as drawn: a finger may move one for a moment (below)
       var H0 = (L.halos || []).map(function (h) { return { x: h.x, y: h.y, r: h.r }; });
-      var bandPath = function (a, b) {
+      var bandPath = function (a, b, l) {
+        if (l) {  // theme_links: on: the curve from build.py, its ends following a hub that is moved
+          var q = l.p, o = [[a, 0], [b, 2]].map(function (e) { return [H0[e[0]].x - L.halos[e[0]].x, H0[e[0]].y - L.halos[e[0]].y]; });
+          return "M" + (q[0][0] + o[0][0]) + "," + (q[0][1] + o[0][1]) + " Q" + (q[1][0] + (o[0][0] + o[1][0]) / 2) + "," + (q[1][1] + (o[0][1] + o[1][1]) / 2) + " " + (q[2][0] + o[1][0]) + "," + (q[2][1] + o[1][1]);
+        }
         var h1 = H0[a], h2 = H0[b];
         var dx = h2.x - h1.x, dy = h2.y - h1.y, d = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / d, uy = dy / d;
         var x1 = h1.x + ux * h1.r, y1 = h1.y + uy * h1.r, x2 = h2.x - ux * h2.r, y2 = h2.y - uy * h2.r;
@@ -264,7 +270,9 @@
       var bands = Object.keys(pair).map(function (k) {
         var ab = k.split("-").map(Number);
         return { a: ab[0], b: ab[1], e: el("path", { class: "rmap-band", d: bandPath(ab[0], ab[1]), "stroke-width": Math.min(1 + 1.1 * pair[k], 14) }, bandG) };
-      });
+      }).concat((L.lines || []).map(function (l) {
+        return { a: l.a, b: l.b, l: l, e: el("path", { class: "rmap-band", d: bandPath(l.a, l.b, l), "stroke-width": 1.5 + 1.8 * l.n }, bandG) };
+      }));
       var labels = !L.labels ? [] : T.map(function (t, k) {
         var lb = L.labels[k], lines = lb.lines || [t.name], size = lb.size || 13.5, an = lb.anchor || "middle";
         var wd = Math.max.apply(null, lines.map(function (s) { return s.length; })) * size * 0.56;
@@ -314,6 +322,12 @@
           s.g.classList.toggle("rmap-on", P[i].g.classList.contains("rmap-on"));
           s.g.classList.toggle("rmap-open", pinned === i || held === i || themeOn !== null && P[i].ts.indexOf(themeOn) >= 0);
         });
+        // the lines of a theme that was clicked stay, and so do the themes at their other ends
+        bands.forEach(function (b) {
+          var mine = themeOn !== null && (b.a === themeOn || b.b === themeOn);
+          b.e.classList.toggle("rmap-on", mine);
+          if (mine) on[b.a] = on[b.b] = 1;
+        });
         haloEl.forEach(function (c, k) { c.classList.toggle("rmap-on", !!on[k]); labels[k].classList.toggle("rmap-on", !!on[k]); });
       };
 
@@ -323,7 +337,12 @@
         var g = el("g", { class: "rmap-node", transform: "translate(" + p.x + "," + p.y + ")", tabindex: 0, role: "button",
                           "aria-label": p.f.t + (p.f.y ? " (" + p.f.y + ")" : "") }, nodeG);
         el("circle", { r: R, style: "fill:" + (p.f.w ? "#fff" : c) + ";stroke:" + c }, g);  // inline, so the host page's CSS cannot recolor it
-        if (net && p.f.n) el("text", { class: "rmap-name", y: R + 13 }, g).textContent = p.f.n;  // a few words under the dot
+        if (net && p.f.n) {  // a few words under the dot, on the lines build.py broke them into
+          var ws = L.names ? L.names[i] : [p.f.n], sd = L.sides ? L.sides[i] : 0;  // sd: the name left (-1) or right (1) of its dot
+          var nm = el("text", { class: "rmap-name", y: sd ? 4 - 7 * (ws.length - 1) : R + 13 }, g);
+          if (sd) nm.style.textAnchor = sd < 0 ? "end" : "start";
+          ws.forEach(function (s, j) { el("tspan", { x: sd * (R + 8), dy: j ? 14 : 0 }, nm).textContent = s; });
+        }
         // hover: the title at once; the card only on a click or tap
         g.addEventListener("mouseenter", function () { if (!fromTouch() && !grip) enter(i); });
         g.addEventListener("mouseleave", function () { if (!fromTouch() && !grip) leave(); });
@@ -358,7 +377,7 @@
         haloEl[k].setAttribute("cx", h.x + ox); haloEl[k].setAttribute("cy", h.y + oy);
         if (labels[k]) labels[k].setAttribute("transform", "translate(" + ox + "," + oy + ")");
         H0[k] = { x: h.x + ox, y: h.y + oy, r: h.r };
-        bands.forEach(function (b) { if (b.a === k || b.b === k) b.e.setAttribute("d", bandPath(b.a, b.b)); });
+        bands.forEach(function (b) { if (b.a === k || b.b === k) b.e.setAttribute("d", bandPath(b.a, b.b, b.l)); });
         H0[k] = h;
         if (net) { hubOff[k] = [ox, oy]; drawSpokes(); }
       };
@@ -539,7 +558,7 @@
         if (net && p.f.n && !svg.classList.contains("rmap-time")) return;  // its name is already under the dot
         var s = p.f.h || short(p.f.t);  // a long title's short handle (papers.yaml, handle:)
         var t = el("text", { class: "rmap-hover", x: p.x, y: p.y - R * GROW - 5, "text-anchor": "middle" }, hoverG);
-        t.textContent = s.length > 60 ? s.slice(0, 58) + "\u2026" : s;
+        t.textContent = s.length > 70 ? s.slice(0, 68) + "\u2026" : s;
         // keep it inside the box: shorten it if it is wider than the box, then slide it in from the edge
         var w = t.getComputedTextLength ? t.getComputedTextLength() : 0;
         while (w > W - 8 && s.length > 8) { s = s.slice(0, Math.floor(s.length * (W - 8) / w) - 1); t.textContent = s + "\u2026"; w = t.getComputedTextLength(); }

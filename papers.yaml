@@ -3,11 +3,10 @@ title: "Xinde James Ji: research map"
 
 papers:
 
-  # --- Water rights and irrigation ---
   - key: ji2018districts
     title: "The Economic Benefits of Irrigation Districts under Prior Appropriation Doctrine: An Econometric Analysis of Agricultural Land-Allocation Decisions"
-    handle: Irrigation Districts under Prior Appropriation
-    label: Irrigation districts
+    label: "Irrigation districts and land allocation"
+    handle: "Irrigation districts and land allocation"
     authors: [Xinde James Ji, Kelly M. Cobourn]
     year: 2018
     venue: Canadian Journal of Agricultural Economics
@@ -18,8 +17,8 @@ papers:
 
   - key: ji2021weather
     title: Weather Fluctuations, Expectation Formation, and Short-Run Behavioral Responses to Climate Change
-    handle: Weather, Expectations, and Climate Responses
-    label: Weather expectations
+    label: "Weather fluctuations and expectation formation"
+    handle: "Weather fluctuations and expectation formation"
     authors: [Xinde James Ji, Kelly M. Cobourn]
     year: 2021
     venue: Environmental and Resource Economics
@@ -30,8 +29,8 @@ papers:
 
   - key: cobourn2022rights
     title: The Effect of Prior Appropriation Water Rights on Land-Allocation Decisions in Irrigated Agriculture
-    handle: Prior Appropriation Water Rights and Land Use
-    label: Water rights
+    label: "Water rights and land allocation"
+    handle: "Water rights and land allocation"
     authors: [Kelly M. Cobourn, Xinde James Ji, Siân Mooney, Neil F. Crescenti]
     year: 2022
     venue: American Journal of Agricultural Economics
@@ -42,8 +41,8 @@ papers:
 
   - key: browne2023property
     title: "The Economic Value of Clarifying Property Rights: Evidence from Water in Idaho's Snake River Basin"
-    handle: The Value of Clarifying Water Rights
-    label: Clarifying water rights
+    label: "Adjudication and water transfer"
+    handle: "Adjudication and water transfer"
     authors: [Oliver R. Browne, Xinde James Ji]
     year: 2023
     venue: Journal of Environmental Economics and Management
@@ -54,8 +53,8 @@ papers:
 
   - key: maneta2020hydro
     title: A Satellite-Driven Hydro-Economic Model to Support Agricultural Water Resources Management
-    handle: A Satellite-Driven Hydro-Economic Model
-    label: Hydro-economic model
+    label: "Hydroeconomic modeling of multicrop systems"
+    handle: "Hydroeconomic modeling of multicrop systems"
     authors: [Marco P. Maneta, Kelly M. Cobourn, J. S. Kimball, M. He, N. L. Silverman, B. C. Chaffin, S. Ewing, Xinde James Ji, B. Maxwell]
     year: 2020
     venue: Environmental Modelling & Software
@@ -66,8 +65,8 @@ papers:
 
   - key: wurster2020anomalies
     title: Characterizing the Impact of Climatic and Price Anomalies on Agrosystems in the Northwest United States
-    handle: Climate and Price Anomalies in the Northwest
-    label: Climate and prices
+    label: "Climatic and price anomalies in Northwest agriculture"
+    handle: "Climatic and price anomalies in Northwest agriculture"
     authors: [Patrick Wurster, Marco P. Maneta, Santiago Beguería, Kelly M. Cobourn, Bruce Maxwell, Nick Silverman, Stephanie Ewing, Kelsey Jencso, Payton Gardner, John S. Kimball, Zachary Holden, Xinde James Ji, Sergio M. Vicente-Serrano]
     year: 2020
     venue: Agricultural and Forest Meteorology
@@ -78,8 +77,8 @@ papers:
 
   - key: irrigation2026wp
     title: "The Effect of Climate Change on Irrigated Agriculture: Water-Temperature Interaction and Adaptation in the Western U.S."
-    handle: Water, Temperature, and Irrigated Agriculture
-    label: Water and heat
+    label: "Water-temperature interaction in irrigated agriculture"
+    handle: "Water-temperature interaction in irrigated agriculture"
     authors: [Xinde James Ji, Kelly M. Cobourn, Weizhe Weng]
     year: 2026
     status: working
@@ -87,10 +86,10 @@ papers:
     where: United States
     summary: Working paper.
 
-  # --- Environment, health and human capital ---
   - key: guimbeau2024salinity
     title: Ocean Salinity, Early-Life Health, and Adaptation
-    label: Ocean salinity
+    label: "Ocean salinity and early-life health in Bangladesh"
+    handle: "Ocean salinity and early-life health in Bangladesh"
     authors: [Amanda Guimbeau, Xinde James Ji, Zi Long, Nidhiya Menon]
     year: 2024
     posted: 2023
@@ -102,8 +101,8 @@ papers:
 
   - key: mangroves2026wp
     title: "Nature Heals: Mangroves, Mental Health, and Cognitive Functions"
-    handle: Mangroves, Mental Health, and Cognition
-    label: Mangroves
+    label: "Mangroves, mental health and cognitive functions"
+    handle: "Mangroves, mental health and cognitive functions"
     authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon, Firman Witoelar]
     year: 2026
     status: working
@@ -115,8 +114,8 @@ papers:
 
   - key: yao2023cet
     title: "Short-Term Exposure to Air Pollution and Cognitive Performance: New Evidence from China's College English Test"
-    handle: Air Pollution and the College English Test
-    label: Pollution and exams
+    label: "Air pollution and cognitive performance"
+    handle: "Air pollution and cognitive performance"
     authors: [Zhenyu Yao, Wei Zhang, Xinde James Ji, Weizhe Weng]
     year: 2023
     venue: Environmental and Resource Economics
@@ -127,8 +126,8 @@ papers:
 
   - key: he2021labor
     title: "The Labor Productivity Consequences of Exposure to Particulate Matters: Evidence from a Chinese National Panel Survey"
-    handle: Particulate Matter and Labor Productivity
-    label: Pollution and work
+    label: "Particulate matter and labor productivity"
+    handle: "Particulate matter and labor productivity"
     authors: [Qi He, Xinde James Ji]
     year: 2021
     venue: International Journal of Environmental Research and Public Health
@@ -137,11 +136,10 @@ papers:
     abstract: >
       A growing body of literature has documented the negative impacts of air pollution on labor productivity, especially the effects of fine particulate matter. In this paper, we build on this literature by dissecting two channels of how particulate matter affects labor productivity: decreasing labor supply through damaging the physical functioning of the human body, and decreasing the marginal productivity of labor through damaging the cognitive functioning of the human brain. Using the household panel survey from the China Health and Nutrition Survey (CHNS) spanning 2000 to 2015 and combining that information with remotely sensed data on exposure to particulate matter (PM2.5), namely, the most harmful air pollution, we find a significantly negative effect of PM2.5 (instrumented by thermal inversion) on labor productivity. We also find that workers who are male, without a college degree, and are employed in outdoor occupations are mainly affected by PM2.5 through decreasing working hours, whereas college-educated workers employed in indoor occupations are mainly affected by PM2.5 through decreasing unit wages.
 
-  # --- Gender and household decisions ---
   - key: guimbeau2023mining
     title: "Mining and Women's Agency: Evidence on Acceptance of Domestic Violence and Shared Decision-Making in India"
-    handle: Mining and Women's Agency
-    label: Mining and women
+    label: "Mining and women's agency in India"
+    handle: "Mining and women's agency in India"
     authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon, Yana van der Meulen Rodgers]
     year: 2023
     posted: 2020
@@ -153,8 +151,8 @@ papers:
 
   - key: guimbeau2026ipv
     title: Climate Shocks, Attitudes towards Intimate Partner Violence, and the Protective Role of Climate-Resilience Projects
-    handle: Climate Shocks and Partner Violence
-    label: Climate and violence
+    label: "Climate shocks and attitudes towards intimate partner violence"
+    handle: "Climate shocks and attitudes towards intimate partner violence"
     authors: [Amanda Guimbeau, Xinde James Ji, Nidhiya Menon]
     year: 2026
     posted: 2024
@@ -166,7 +164,8 @@ papers:
 
   - key: broadband2026wp
     title: 3G Coverage and Fertility Timing in Nigeria
-    label: 3G and fertility
+    label: "3G coverage and fertility timing in Nigeria"
+    handle: "3G coverage and fertility timing in Nigeria"
     authors: [Yujuan Gao, Conner Mullally, Xinde James Ji, Jared Gars]
     year: 2026
     status: working
@@ -176,11 +175,10 @@ papers:
     abstract: >
       This paper examines the impact of mobile internet expansion on fertility timing in Nigeria, where early marriage and childbearing remain prevalent. We exploit the staggered rollout of 3G networks across the country and match retrospective birth histories from 41,623 women in the 2018 Demographic and Health Survey with annual measures of local 3G coverage. Using a two-way fixed-effects difference-in-differences approach that exploits variation in the intensity of 3G coverage, we find that a one-standard-deviation increase in coverage reduces the annual probability of giving birth among women aged 12 to 20 by 1.4 to 1.9 percentage points, equivalent to a decline of 12 to 17 percent relative to the birth rate in areas without coverage. The effects are particularly pronounced among women who had already begun childbearing before the rollout, for whom the estimated reduction reaches 14.4 percentage points, and among women in northern Nigeria. Alternative staggered difference-in-differences estimators also indicate statistically significant reductions in adolescent childbearing. We further examine potential mechanisms and find no statistically significant increase in contraceptive use among adolescents and none in schooling attainment at any of the four stages. Overall, our findings suggest that mobile internet expansion affects fertility differently across stages of the reproductive life cycle, potentially altering the timing of childbearing without necessarily reducing completed fertility.
 
-  # --- Homes, hazards and neighborhoods ---
   - key: fish2025wp
     title: "A Tale of Water and Fish: Untangling the Capitalization Value of Bundled Ecosystem Services in Freshwater Lakes"
-    handle: A Tale of Water and Fish
-    label: Fish and home prices
+    label: "Water clarity, fish abundance and housing prices"
+    handle: "Water clarity, fish abundance and housing prices"
     authors: [Weizhe Weng, Xinde James Ji, Kevin J. Boyle, Lars G. Rudstam, Kelly M. Cobourn]
     year: 2025
     status: working
@@ -192,8 +190,8 @@ papers:
 
   - key: partisan2026wp
     title: "Partisan Sorting into Natural-Hazard Risk: Evidence from Florida Voters"
-    handle: Partisan Sorting into Natural-Hazard Risk
-    label: Partisan hazard risk
+    label: "Partisan sorting into natural-hazard risk"
+    handle: "Partisan sorting into natural-hazard risk"
     authors: [Haoluan Wang, Phillip Khaskin, Xinde James Ji, Weizhe Weng, Leanna Navo]
     year: 2026
     status: working
@@ -203,8 +201,8 @@ papers:
 
   - key: holc2026wp
     title: "The Legacy of HOLC Maps: A Nationwide Study on Lead Concentration in Drinking Water"
-    handle: HOLC Maps and Lead in Drinking Water
-    label: Redlining and lead
+    label: "Redlining and lead in drinking water"
+    handle: "Redlining and lead in drinking water"
     authors: [Xinde James Ji, Haoluan Wang, Weizhe Weng, Yetian Cai, Gavin Sidhu]
     year: 2026
     status: working
@@ -212,11 +210,10 @@ papers:
     where: United States
     summary: Working paper.
 
-  # --- Energy, technology and emissions ---
   - key: ji2026rps
     title: "Cleaner Bills, Cleaner Air: The Environmental Co-Benefits of Stringent Renewable Portfolio Standards Policy Design"
-    handle: Co-Benefits of Renewable Portfolio Standards
-    label: Renewable standards
+    label: "RPS carve-outs and pollution emissions"
+    handle: "RPS carve-outs and pollution emissions"
     authors: [Xinde James Ji, Qingran Li, Stephen J. Lee, Max Luke, Filippo Mavrothalassitis]
     year: 2026
     venue: Energy Economics
@@ -227,8 +224,8 @@ papers:
 
   - key: dai2026automation
     title: "Unintended Carbon Cost of Automation Technology in Transforming Economies: The Role of Capital Dependence and Structure Change"
-    handle: The Carbon Cost of Automation
-    label: Automation and carbon
+    label: "Automation technology and carbon emissions"
+    handle: "Automation technology and carbon emissions"
     authors: [Shangze Dai, Xinde James Ji]
     year: 2026
     venue: Ecological Economics
@@ -239,8 +236,8 @@ papers:
 
   - key: dai2026import
     title: "Technology Import and Biased Technological Progress in Transforming Economies: Evidence from China"
-    handle: Technology Import and Biased Progress
-    label: Technology imports
+    label: "Technology imports and labor-saving technological progress"
+    handle: "Technology imports and labor-saving technological progress"
     authors: [Shangze Dai, Xinde James Ji, Haichao Yu]
     year: 2026
     venue: Review of Development Economics
@@ -251,8 +248,8 @@ papers:
 
   - key: dai2026heat
     title: "Mitigating the Heat: The Role of AI Technology in Shielding Corporate Environmental Performance from Extreme Temperatures"
-    handle: AI, Extreme Heat, and Corporate Environmental Performance
-    label: AI and extreme heat
+    label: "AI, extreme heat and corporate environmental performance"
+    handle: "AI, extreme heat and corporate environmental performance"
     authors: [Shangze Dai, Xinde James Ji, Kai Huang]
     year: 2026
     venue: Business Strategy and the Environment
