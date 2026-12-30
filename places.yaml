@@ -1,0 +1,12 @@
+# The Places view: where each study is set. at: latitude, longitude. states: shaded when you point at the paper.
+- {name: Idaho, at: [43.3, -114.3], label: left, states: [ID], papers: [ji2018districts, cobourn2022rights, ji2021weather, irrigation2026wp, browne2023property]}
+- {name: Montana, at: [47.0, -109.4], label: top, states: [MT], papers: [maneta2020hydro]}
+- {name: Northwest, at: [44.4, -103.2], label: right, states: [ID, MT, WY, ND, SD], papers: [wurster2020anomalies]}
+- {name: Nationwide, at: [38.4, -97.4], label: bottom, states: all, papers: [ji2026rps, holc2026wp]}
+- {name: Oneida Lake, at: [43.2, -75.9], label: top, states: [NY], papers: [fish2025wp]}
+- {name: Florida, at: [28.3, -81.7], label: left, states: [FL], papers: [partisan2026wp]}
+- {name: China, at: [33.8, 108.5], label: top, papers: [yao2023cet, he2021labor, dai2026automation, dai2026import, dai2026heat]}
+- {name: Bangladesh, at: [23.6, 90.6], label: bottom, papers: [guimbeau2024salinity, guimbeau2026ipv]}
+- {name: India, at: [21.5, 78.6], label: left, papers: [guimbeau2023mining]}
+- {name: Indonesia, at: [-2.0, 114.5], label: bottom, papers: [mangroves2026wp]}
+- {name: Nigeria, at: [9.3, 8.2], label: bottom, papers: [broadband2026wp]}

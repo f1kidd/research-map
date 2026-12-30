@@ -175,3 +175,15 @@ ul.rmap-rel, .rmap-why ul { list-style: none; padding: 0; margin: 0; }
   .rmap-pop img { width: 100%; height: 140px; }
   .rmap-pop .rmap-t { font-size: 16.5px; }
 }
+
+/* places: places.yaml */
+.rmap-geo-map { opacity: 0; pointer-events: none; transition: opacity .4s; }
+.rmap-svg.rmap-geo .rmap-geo-map { opacity: 1; }
+.rmap-land { fill: #e9edef; stroke: #fff; stroke-width: 1; stroke-linejoin: round; transition: fill .25s, fill-opacity .25s; }
+.rmap-spot { font-size: 11.5px; fill: var(--rmap-muted); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; transition: opacity .3s; }
+.rmap-geo-key { font-size: 13px; font-weight: 600; text-anchor: middle; cursor: pointer; transition: opacity .3s; }
+.rmap-svg.rmap-geo .rmap-geo-key { pointer-events: auto; }
+.rmap-svg.rmap-geo .rmap-halos, .rmap-svg.rmap-geo .rmap-bands, .rmap-svg.rmap-geo .rmap-spokes, .rmap-svg.rmap-geo .rmap-name { opacity: 0; pointer-events: none; }
+.rmap-svg.rmap-geo .rmap-label, .rmap-svg.rmap-geo.rmap-dim .rmap-label { opacity: 0; pointer-events: none; }
+.rmap-svg.rmap-geo.rmap-dim .rmap-spot, .rmap-svg.rmap-geo.rmap-dim .rmap-geo-key { opacity: .35; }
+.rmap-svg.rmap-geo.rmap-dim .rmap-geo-key.rmap-on { opacity: 1; }

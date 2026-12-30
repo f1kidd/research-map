@@ -108,7 +108,7 @@
       var beside = mode === "beside", B = D.layouts[mode], panes = [];
       box.innerHTML = '<div class="' + (beside ? "rmap-row" : "rmap-wrap") + '"></div>' +
         '<p class="rmap-key"><span class="rmap-k"><i class="rmap-dot"></i>Published <i class="rmap-dot rmap-hollow"></i>Working paper</span>' +
-        (beside ? "" : '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a> \u00b7 <a href="#" data-mv="time">Timeline</a></span>') + "</p>";
+        (beside ? "" : '<span class="rmap-views"><a href="#" data-mv="map" class="rmap-on">Map</a> \u00b7 <a href="#" data-mv="time">Timeline</a>' + (B.places ? ' \u00b7 <a href="#" data-mv="place">Places</a>' : "") + "</span>") + "</p>";
       var host = box.firstChild;
       if (beside) {
         // the map and the timeline side by side, each pane as wide as its drawing, so both share one scale
@@ -148,7 +148,7 @@
     // in popHost, so a card opened on the timeline may reach over the map beside it. A pane tells the
     // other panes what the reader points at, opens or filters, and they show the same paper or theme.
     var pane = function (wrap, popHost, L, view, panes) {
-      var W = L.W, H = L.H, Ht = L.Ht || L.H, M = L.map || L.time, TM = L.time || L.map, api = {};
+      var W = L.W, H = L.H, Ht = L.Ht || L.H, GEO = view === "both" && L.places, M = L.map || L.time, TM = L.time || L.map, api = {};
       var others = function (fn) { panes.forEach(function (q) { if (q !== api) fn(q); }); };
 
       var venn = D.style === "overlap", net = D.style === "network" && !!L.halos;
@@ -201,6 +201,37 @@
         for (var y = A.y0; y <= A.y1; y++) if (y === A.y1 || (y - A.y0) % every === 0 && A.y1 - y >= every) el("text", { x: xOf(y), y: Ht - 18, class: "rmap-year" }, axis).textContent = y;
       }
 
+      // places: places.yaml: the outlines, the names of the places, and the theme names in their colors
+      var geoG = el("g", { class: "rmap-geo-map" }, svg), states = [], keys = [];
+      if (GEO) {
+        el("path", { class: "rmap-land", d: GEO.africa }, geoG);
+        // Asia goes on past the picture: fade it out at the left and at the top
+        var defs = el("defs", {}, geoG), bx = GEO.box, asiaG = geoG;
+        [["x", 1, 0, 0.1], ["y", 0, 1, 0.2]].forEach(function (f) {
+          var id = "rmap-fade-" + f[0] + "-" + Math.random().toString(36).slice(2, 8);
+          var gr = el("linearGradient", { id: id + "g", x1: 0, y1: 0, x2: f[1], y2: f[2] }, defs);
+          el("stop", { offset: 0, "stop-color": "#000" }, gr); el("stop", { offset: f[3], "stop-color": "#fff" }, gr);
+          var mk = el("mask", { id: id, maskUnits: "userSpaceOnUse", x: bx[0] - 2, y: bx[1] - 2, width: bx[2] + 4, height: bx[3] + 4 }, defs);
+          el("rect", { x: bx[0] - 2, y: bx[1] - 2, width: bx[2] + 4, height: bx[3] + 4, fill: "url(#" + id + "g)" }, mk);
+          asiaG = el("g", { mask: "url(#" + id + ")" }, asiaG);
+        });
+        el("path", { class: "rmap-land", d: GEO.asia }, asiaG);
+        states = GEO.states.map(function (d) { return el("path", { class: "rmap-land rmap-state", d: d }, geoG); });
+        GEO.names.forEach(function (n) { el("text", { class: "rmap-spot", x: n[0], y: n[1], style: "text-anchor:" + n[3] }, geoG).textContent = n[2]; });
+        keys = GEO.key.map(function (n, k) {
+          var e = el("text", { class: "rmap-geo-key", y: n.y, style: "fill:" + T[k].color }, geoG);
+          n.lines.forEach(function (s, j) { el("tspan", { x: n.x, dy: j ? 15 : 0 }, e).textContent = s; });
+          e.addEventListener("click", function (ev) { ev.stopPropagation(); showTheme(k); });
+          return e;
+        });
+      }
+      var shade = function (i) {
+        states.forEach(function (e, k) {
+          var on = i !== null && GEO.shade[i].indexOf(k) >= 0;
+          e.style.fill = on ? T[P[i].theme].color : ""; e.style.fillOpacity = on ? 0.3 : "";
+        });
+      };
+
       var spokeG = el("g", { class: "rmap-spokes" }, svg);
       var bandG = L.lines && el("g", { class: "rmap-bands" }, svg);  // theme_links: on: the lines run behind the hubs
       var haloG = el("g", { class: "rmap-halos" }, svg);
@@ -226,7 +257,7 @@
         themeOn = k;
         svg.classList.toggle("rmap-dim", k !== null);
         P.forEach(function (p) { p.g.classList.toggle("rmap-on", p.ts.indexOf(k) >= 0); });
-        labels.forEach(function (e, j) { e.classList.toggle("rmap-on", j === k); });
+        labels.concat(keys).forEach(function (e, j) { e.classList.toggle("rmap-on", j % T.length === k); });
         sync();
       };
       var showTheme = function (k) {
@@ -396,7 +427,7 @@
       var gripStart = function (t, mouse) {  // mouse: no scan when the press is not on a dot or circle
         var pt = toMap(t); if (!pt) return;
         grip = null;
-        if (!svg.classList.contains("rmap-time")) {
+        if (!svg.classList.contains("rmap-time") && !svg.classList.contains("rmap-geo")) {
           var i = null, bd = (R * 2.4) * (R * 2.4);
           P.forEach(function (q, j) { var dx = q.x + q.dx - pt.x, dy = q.y + q.dy - pt.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; i = j; } });
           if (i !== null) {
@@ -490,6 +521,7 @@
         P[a].nb[b] = l[3]; P[b].nb[a] = l[3]; P[a].st[b] = P[b].st[a] = l[2];
         links.push({ a: a, b: b, e: e });
       });
+      var wide = function () { return +svg.getAttribute("viewBox").split(" ")[2]; };  // the width of the box now
       var place = function () {
         P.forEach(function (p) { p.g.setAttribute("transform", "translate(" + (p.x + p.dx) + "," + (p.y + p.dy) + ")"); });
         links.forEach(function (l) {
@@ -555,7 +587,7 @@
 
       var hoverLabel = function (p) {
         hoverG.textContent = "";
-        if (net && p.f.n && !svg.classList.contains("rmap-time")) return;  // its name is already under the dot
+        if (net && p.f.n && !svg.classList.contains("rmap-time") && !svg.classList.contains("rmap-geo")) return;  // its name is already under the dot
         var s = p.f.h || short(p.f.t);  // a long title's short handle (papers.yaml, handle:)
         s = s.length > 70 ? s.slice(0, 68) + "\u2026" : s;
         var ls = [s], ws = s.split(" ");
@@ -570,11 +602,11 @@
           e.textContent = line;
           // keep it inside the box: shorten it if it is wider than the box, then slide it in from the edge
           var v = e.getComputedTextLength ? e.getComputedTextLength() : 0;
-          while (v > W - 8 && line.length > 8) { line = line.slice(0, Math.floor(line.length * (W - 8) / v) - 1); e.textContent = line + "\u2026"; v = e.getComputedTextLength(); }
+          while (v > wide() - 8 && line.length > 8) { line = line.slice(0, Math.floor(line.length * (wide() - 8) / v) - 1); e.textContent = line + "\u2026"; v = e.getComputedTextLength(); }
           w = Math.max(w, v);
           return e;
         });
-        if (w) spans.forEach(function (e) { e.setAttribute("x", Math.min(Math.max(p.x, w / 2 + 4), W - w / 2 - 4)); });
+        if (w) spans.forEach(function (e) { e.setAttribute("x", Math.min(Math.max(p.x, w / 2 + 4), wide() - w / 2 - 4)); });
       };
       var enter = function (i) {
         if (pinned === null && themeOn === null && held === null) focus(i); else hoverLabel(P[i]);
@@ -592,7 +624,7 @@
         P.forEach(function (q, j) { q.g.classList.toggle("rmap-on", j === i || p.nb[j] !== undefined); });
         links.forEach(function (l) { l.e.classList.toggle("rmap-on", l.a === i || l.b === i); });
         if (quiet) hoverG.textContent = ""; else hoverLabel(p);
-        showPosted(i);
+        showPosted(i); shade(i);
         lit = i; sync();
       };
       // on the timeline, a published paper with posted: also shows the year it first came out (a hollow
@@ -616,7 +648,7 @@
         svg.classList.remove("rmap-dim");
         P.forEach(function (p) { p.g.classList.remove("rmap-on"); });
         links.forEach(function (l) { l.e.classList.remove("rmap-on"); });
-        lit = null; sync();
+        lit = null; shade(null); sync();
       };
 
       // with a links file: the papers linked to this one, strongest first, and what connects them
@@ -631,7 +663,7 @@
       // the card: opens beside the dot, inside the map's box, never over the dot
       var openPop = function (i) {
         var p = P[i], f = p.f, u = safeUrl(f.u), img = safeUrl(f.f);
-        if (themeOn !== null) { themeOn = null; labels.forEach(function (e) { e.classList.remove("rmap-on"); }); }
+        if (themeOn !== null) { themeOn = null; labels.concat(keys).forEach(function (e) { e.classList.remove("rmap-on"); }); }
         pinned = i; held = null; focus(i);
         others(function (q) { q.peerPin(i); });
         pop.innerHTML =
@@ -709,7 +741,7 @@
       });
       var placePop = function (p) {
         if (moved) { pop.style.left = moved[0] + "px"; pop.style.top = moved[1] + "px"; return; }
-        var r = svg.getBoundingClientRect(), w = popHost.getBoundingClientRect(), k = r.width / W;
+        var r = svg.getBoundingClientRect(), w = popHost.getBoundingClientRect(), k = r.width / wide();
         var x = r.left - w.left + (p.x + p.dx) * k, y = r.top - w.top + (p.y + p.dy) * k, pw = pop.offsetWidth, ph = pop.offsetHeight, gap = R * k + 14;
         // beside the dot if a side has room; otherwise above or below it
         var side = x + gap + pw <= w.width ? x + gap : x - gap - pw >= 0 ? x - gap - pw : null, top;
@@ -741,18 +773,22 @@
         requestAnimationFrame(step);
       };
       // the map and the timeline may differ in height: grow the box before the dots move, shrink it after
-      var setH = function (h) { svg.setAttribute("viewBox", "0 0 " + W + " " + h); };
+      var setH = function (h, w) { svg.setAttribute("viewBox", "0 0 " + (w || W) + " " + h); };
       if (view === "both") box.querySelectorAll("[data-mv]").forEach(function (a) {
         a.addEventListener("click", function (e) {
           e.preventDefault();
           box.querySelectorAll("[data-mv]").forEach(function (b) { b.classList.toggle("rmap-on", b === a); });
           closePop(); nudge(null);
           if (themeOn !== null) showTheme(themeOn);
-          var time = a.dataset.mv === "time";
-          svg.classList.toggle("rmap-time", time);
-          var h = time ? Ht : H, now = +svg.getAttribute("viewBox").split(" ")[3];
-          if (h > now) setH(h);
-          animate(P.map(function (p) { return time ? p.tm : p.m; }), function () { setH(h); });
+          var time = a.dataset.mv === "time", geo = a.dataset.mv === "place";
+          svg.classList.toggle("rmap-time", time); svg.classList.toggle("rmap-geo", geo);
+          var h = time ? Ht : geo ? GEO.H : H, w = geo ? GEO.W : W, now = +svg.getAttribute("viewBox").split(" ")[3];
+          if (w !== wide()) {  // the places are drawn in a wider box: start the dots where they are on the screen
+            var f = w / wide();
+            P.forEach(function (p) { p.x *= f; p.y *= f; });
+            setH(Math.max(h, now * f), w); place();
+          } else if (h > now) setH(h, w);
+          animate(P.map(function (p, i) { return time ? p.tm : geo ? GEO.at[i] : p.m; }), function () { setH(h, w); });
         });
       });
       // what the other pane asks for

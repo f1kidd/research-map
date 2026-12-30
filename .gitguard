@@ -1,2 +1,4 @@
 # The page template is layout, not data. Approved by James, 2026-12-29.
 allow: src/page.html
+# Public-domain map outlines (Natural Earth) for the Places view, not data. Approved by James, 2026-12-29.
+allow: src/geo.json

@@ -2,6 +2,7 @@ layout: bubbles
 timeline: switch
 where: all
 links: links.yaml
+places: places.yaml
 
 themes:
   - name: Water rights and irrigation

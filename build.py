@@ -964,6 +964,75 @@ def network(papers, themes, dot=8, tall=False):
     return [[round(x, 1), round(y - top, 1)] for x, y in P], labels, halos, extent, int(round(bottom - top))
 
 
+def atlas(papers, themes, file, tall=False):
+    """places: places.yaml. The papers on a map: the lower 48 states, Asia and Africa side by side (src/geo.json,
+    from Natural Earth). Returns the width, height, outlines, dots, place names, theme names, and per paper the
+    states to shade when it is pointed at."""
+    geo = json.loads((HERE / "src" / "geo.json").read_text(encoding="utf-8"))
+    spots = read_yaml(file) or []
+    row = {p["key"]: i for i, p in enumerate(papers)}
+    where, rad = [None] * len(papers), math.radians
+    for k, s in enumerate(spots):
+        for key in s.get("papers") or []:
+            if key not in row:
+                fail(f"{Path(file).name}: no paper with the key '{key}'")
+            where[row[key]] = k
+    lost = [p["key"] for i, p in enumerate(papers) if where[i] is None]
+    if lost:
+        fail(f"{Path(file).name}: these papers have no place yet: {', '.join(lost)}")
+    n0 = (math.sin(rad(29.5)) + math.sin(rad(45.5))) / 2  # the states: Albers equal area
+    c0 = math.cos(rad(29.5)) ** 2 + 2 * n0 * math.sin(rad(29.5))
+    def albers(x, y):
+        r, a = math.sqrt(c0 - 2 * n0 * math.sin(rad(y))) / n0, n0 * rad(x + 96)
+        return r * math.sin(a), r * math.cos(a)
+    flat = lambda x, y: (rad(x) * 0.94, -rad(y))
+    def fitted(project, rings, x0, y0, w):  # the panel: its top left corner at (x0, y0), w wide
+        q = [project(*c) for r in rings for c in r]
+        lx, ty = min(a for a, _ in q), min(b for _, b in q)
+        k = w / (max(a for a, _ in q) - lx)
+        return (lambda x, y: ((project(x, y)[0] - lx) * k + x0, (project(x, y)[1] - ty) * k + y0)), (max(b for _, b in q) - ty) * k
+    path = lambda f, rings: "".join("M" + "L".join("%.1f,%.1f" % f(*c) for c in r) + "Z" for r in rings)
+    every = [r for s in geo["states"].values() for r in s]
+    W = 960.0 if not tall else 372.0
+    us, asia, africa = ((8, 30, 580), (612, 8, 342), (640, 300, 128)) if not tall else ((6, 18, 360), (142, 268, 224), (8, 330, 118))
+    fu, hu = fitted(albers, every, *us)
+    fa, ha = fitted(flat, geo["asia"], *asia)
+    ff, hf = fitted(flat, geo["africa"], *africa)
+    bottom = max(us[1] + hu, asia[1] + ha, africa[1] + hf)
+    def spot(lat, lon):
+        return fu(lon, lat) if lon < -30 else ff(lon, lat) if lon < 52 else fa(lon, lat)
+    P = []
+    for i in range(len(papers)):  # the papers of one place in a small cluster round its point
+        x, y = spot(*spots[where[i]]["at"])
+        group = [j for j in range(len(papers)) if where[j] == where[i]]
+        j, m = group.index(i), len(group)
+        r = 0 if m == 1 else 10.0 / math.sin(math.pi / m) if m < 6 else 22.0
+        a = 2 * math.pi * j / m + (math.pi if m == 2 else -math.pi / 2)
+        P.append([round(x + r * math.cos(a), 1), round(y + r * math.sin(a), 1)])
+    names = []
+    for k, s in enumerate(spots):
+        x, y = spot(*s["at"])
+        q = [P[i] for i in range(len(papers)) if where[i] == k] or [[x, y]]
+        side = s.get("label") or "bottom"
+        lo, hi = min(c[0] for c in q) - 13, max(c[0] for c in q) + 13
+        if side in ("left", "right"):
+            names.append([round(lo if side == "left" else hi, 1), round(y + 4, 1), s["name"], "end" if side == "left" else "start"])
+        else:
+            names.append([round(x, 1), round(min(c[1] for c in q) - 14 if side == "top" else max(c[1] for c in q) + 22, 1), s["name"], "middle"])
+    key, per = [], len(themes) if not tall else 2  # the theme names in their colors, under the map
+    for t, th in enumerate(themes):
+        line = t // per
+        cols = min(per, len(themes) - line * per)
+        key.append(dict(x=round(W / cols * (t % per + 0.5), 1), y=round(bottom + 34 + 36 * line, 1), lines=wrapped(th["name"], 24)))
+    H = round(bottom + 34 + 36 * ((len(themes) - 1) // per) + 26)
+    codes = list(geo["states"])
+    shade = [[] if not spots[k].get("states") else list(range(len(codes))) if spots[k]["states"] == "all"
+             else [codes.index(c) for c in spots[k]["states"]] for k in where]
+    return dict(W=W, H=H, at=P, states=[path(fu, geo["states"][c]) for c in codes],
+                asia=path(fa, geo["asia"]), box=[round(v, 1) for v in (asia[0], asia[1], asia[2], ha)],
+                africa=path(ff, geo["africa"]), names=names, key=key, shade=shade)
+
+
 def entries(papers):
     """The timeline's dots: each paper in its year; and for a published paper with posted:, a slot in the
     year it first came out (shown only while you point at the paper). Slot ids are len(papers) + i.
@@ -1123,6 +1192,9 @@ def build(papers_path, themes_path, out_dir, extra=None):
             L["names"], L["sides"] = wraps[t], sides[t]
     for L in (wide, tall):
         L.pop("shift", None)
+    if tdoc.get("places"):  # a third view: the papers on a map
+        for L, t in ((wide, False), (tall, True)):
+            L["places"] = atlas(papers, themes, Path(papers_path).resolve().parent / str(tdoc["places"]), t)
     layouts = dict(wide=wide, tall=tall)
     # timeline: beside puts the map and a compact timeline side by side on a wide screen
     if part:  # the browser lays out the cells; from here it needs only the timeline

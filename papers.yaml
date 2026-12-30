@@ -84,7 +84,6 @@ papers:
     status: working
     venue: Working paper
     where: United States
-    summary: Working paper.
 
   - key: guimbeau2024salinity
     title: Ocean Salinity, Early-Life Health, and Adaptation
@@ -194,7 +193,6 @@ papers:
     status: working
     venue: Working paper
     where: United States
-    summary: Working paper.
 
   - key: holc2026wp
     title: "The Legacy of HOLC Maps: A Nationwide Study on Lead Concentration in Drinking Water"
@@ -205,7 +203,6 @@ papers:
     status: working
     venue: Working paper
     where: United States
-    summary: Working paper.
 
   - key: ji2026rps
     title: "Cleaner Bills, Cleaner Air: The Environmental Co-Benefits of Stringent Renewable Portfolio Standards Policy Design"
