@@ -9,5 +9,6 @@ To change the map, edit one of these files and commit to `main`. The page rebuil
 - `papers.yaml`: the papers, with authors, venue, link and abstract
 - `themes.yaml`: the theme bubbles, and which papers sit in each
 - `links.yaml`: the links drawn between papers, each with a short label
+- `places.yaml`: where each study is set, for the Places view
 
 To build it locally: `pip install pyyaml`, then `python build.py`, and open `site/index.html`.
